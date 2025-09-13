@@ -41,7 +41,7 @@ export function AuthProvider({ children }) {
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>
 }
 
-export function useAuth() {
+export  function useAuth() {
   const ctx = useContext(AuthContext)
 
   if (!ctx) throw new Error('useAuth debe usarse dentro de <AuthProvider>')
