@@ -1,7 +1,6 @@
 import { useState } from 'react'
 
 import { useAuth } from '../context/AuthContext'
-import { div } from 'framer-motion/client'
 
 export default function Login() {
   const { login } = useAuth

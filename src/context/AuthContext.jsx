@@ -1,9 +1,9 @@
-import { children, createContext, useContext, useMemo, useState } from 'react'
+import { createContext, useContext, useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 
 const AuthContext = createContext(null)
 
-export default function AuthProvider({ children }) {
+export function AuthProvider({ children }) {
   const [user, setUser] = useState(null)
 
   const navigate = useNavigate()
@@ -41,9 +41,9 @@ export default function AuthProvider({ children }) {
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>
 }
 
-export default function useAuth() {
-    const ctx = useContext(AuthContext);
+export function useAuth() {
+  const ctx = useContext(AuthContext)
 
-    if(!ctx) throw new Error("useAuth debe usarse dentro de <AuthProvider>");
-    return  ctx
+  if (!ctx) throw new Error('useAuth debe usarse dentro de <AuthProvider>')
+  return ctx
 }
