@@ -1,0 +1,27 @@
+import { useState } from 'react'
+
+import { useAuth } from '../context/AuthContext'
+import { div } from 'framer-motion/client'
+
+export default function Login() {
+  const { login } = useAuth
+  const [form, setForm] = useState({ username: '', password: '' })
+  const [error, setError] = useState('')
+
+  return (
+    <div>
+      <form action=""></form>
+      <h1></h1>
+      <label htmlFor="">
+        <span></span>
+        <input type="text" />
+      </label>
+      <label htmlFor="">
+        <span></span>
+        <input type="text" />
+      </label>
+
+      <button>LOGIN</button>
+    </div>
+  )
+}
